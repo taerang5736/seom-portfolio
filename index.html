@@ -1,0 +1,3223 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SPACE X SeOm — Seorim Choi Portfolio</title>
+
+  <!-- Fonts: Inter & Pretendard -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+
+  <!-- 이미지 로드 오류 자동 탐색 및 상단 로고 여백 자동 트림 헬퍼 -->
+  <script>
+    /**
+     * 로컬/배포 환경에서 이미지가 없을 때 대체 경로 및 확장자를 순차적으로 탐색합니다.
+     * 모두 실패할 경우 대체 SVG 또는 안내 박스로 부드럽게 전환합니다.
+     */
+    window.__handleImgError = function (img) {
+      if (!img) return;
+      try {
+        var origSrc = img.getAttribute('data-orig-src') || img.getAttribute('src') || '';
+        var assetKey = img.getAttribute('data-asset-key') || '';
+        var triedIndex = parseInt(img.getAttribute('data-ext-try') || '0', 10);
+
+        // 자산별 우선 대체 경로 후보 목록
+        var candidates = [];
+
+        if (assetKey === 'hero-bg.png' || origSrc.indexOf('hero-bg') !== -1 || origSrc.indexOf('052241038_06') !== -1) {
+          candidates = [
+            './hero-bg.png',
+            './hero-bg.jpg',
+            './hero-bg.jpeg',
+            './watermarked_img_7334203307977062691.png',
+            './watermarked_img_7334203307977062691.jpg',
+            './KakaoTalk_20261218_052241038_06.jpg',
+            './KakaoTalk_20261218_052241038_06.JPG',
+            './KakaoTalk_20261218_052241038_06.png',
+            './seorim/hero-bg.png',
+            './seorim/watermarked_img_7334203307977062691.png',
+            './seorim/KakaoTalk_20261218_052241038_06.jpg'
+          ];
+        } else if (assetKey === '하얀 로고.png') {
+          candidates = [
+            './하얀 로고.png',
+            './하얀 로고_2.png',
+            './watermarked_img_12170398954936855042.png',
+            './하얀 로고.PNG',
+            './하얀 로고.jpg',
+            './seorim/하얀 로고.png',
+            './seorim/watermarked_img_12170398954936855042.png'
+          ];
+        } else if (assetKey === '로고 seOm.png') {
+          candidates = [
+            './로고 seOm.png',
+            './로고 seOm.PNG',
+            './로고 seom.png',
+            './logo-seom.png',
+            './seorim/로고 seOm.png'
+          ];
+        } else if (assetKey === '로고 검정.png') {
+          candidates = [
+            './로고 검정.png',
+            './로고 검정.PNG',
+            './logo-main.png',
+            './seorim/로고 검정.png'
+          ];
+        } else if (assetKey === '1.jpg' || origSrc.indexOf('myeongdong') !== -1) {
+          candidates = [
+            './1.jpg',
+            './1.png',
+            './1.jpeg',
+            './1.webp',
+            './1.JPG',
+            './1.PNG',
+            './seorim/1.jpg',
+            './seorim/1.png',
+            './seorim/1.jpeg',
+            './seorim/1.webp',
+            './myeongdong-renovation.jpg',
+            './myeongdong-renovation.png'
+          ];
+        } else if (origSrc && origSrc.indexOf('blob:') !== 0 && origSrc.indexOf('data:') !== 0) {
+          // 일반 이미지: 확장자 대소문자 및 ./seorim/ 하위 폴더 자동 탐색
+          var dotIdx = origSrc.lastIndexOf('.');
+          var base = dotIdx > -1 ? origSrc.slice(0, dotIdx) : origSrc;
+          var cleanName = origSrc.replace(/^\.\//, '');
+          var cleanBase = base.replace(/^\.\//, '');
+          candidates = [
+            base + '.jpg',
+            base + '.JPG',
+            base + '.png',
+            base + '.PNG',
+            base + '.jpeg',
+            base + '.webp',
+            './seorim/' + cleanName,
+            './seorim/' + cleanBase + '.jpg',
+            './seorim/' + cleanBase + '.png'
+          ];
+        }
+
+        // 중복 제거 및 현재 src와 다른 후보 찾기
+        var currentSrcAttr = img.getAttribute('src') || '';
+        while (triedIndex < candidates.length) {
+          var nextSrc = candidates[triedIndex];
+          triedIndex += 1;
+          if (nextSrc && nextSrc !== currentSrcAttr) {
+            img.setAttribute('data-ext-try', String(triedIndex));
+            img.src = nextSrc;
+            return;
+          }
+        }
+
+        // 모든 후보 탐색 실패 시 대체 UI 표시
+        img.setAttribute('data-load-failed', 'true');
+        img.style.display = 'none';
+
+        var parent = img.parentElement;
+        if (parent) {
+          var fallback = parent.querySelector('.img-fallback');
+          if (fallback) {
+            fallback.style.display = fallback.getAttribute('data-display') || 'flex';
+          }
+        }
+      } catch (err) {
+        img.style.display = 'none';
+      }
+    };
+
+    /**
+     * 이미지가 정상 로드되면 대체 UI를 숨기고 이미지를 표시합니다.
+     */
+    window.__handleImgLoad = function (img) {
+      if (!img) return;
+      img.removeAttribute('data-load-failed');
+      img.style.display = '';
+      var parent = img.parentElement;
+      if (parent) {
+        var fallback = parent.querySelector('.img-fallback');
+        if (fallback) {
+          fallback.style.display = 'none';
+        }
+      }
+      if (img.classList.contains('header-logo-img')) {
+        window.__trimHeaderLogo(img);
+      }
+    };
+
+    /**
+     * 배포/미리보기 환경(CORS 허용 시)에서 좌측 상단 SeOm 로고 이미지 주변의
+     * 과도한 검정 여백을 자동으로 잘라 정사이즈로 좌측 정렬합니다.
+     * 로컬 file:// 환경에서는 CORS 제약으로 조용히 건너뛰고 CSS 확대 값을 사용합니다.
+     */
+    window.__trimHeaderLogo = function (img) {
+      if (!img || img.getAttribute('data-trimmed') === '1') return;
+      if (!img.naturalWidth || !img.naturalHeight) return;
+
+      try {
+        var w = img.naturalWidth;
+        var h = img.naturalHeight;
+        var canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        var ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0);
+
+        var data = ctx.getImageData(0, 0, w, h).data;
+        var minX = w, minY = h, maxX = -1, maxY = -1;
+
+        for (var y = 0; y < h; y++) {
+          for (var x = 0; x < w; x++) {
+            var idx = (y * w + x) * 4;
+            var r = data[idx], g = data[idx + 1], b = data[idx + 2], a = data[idx + 3];
+            // 검정 배경이 아닌 밝은 글자 픽셀 검출
+            if (a > 20 && (r > 36 || g > 36 || b > 36)) {
+              if (x < minX) minX = x;
+              if (x > maxX) maxX = x;
+              if (y < minY) minY = y;
+              if (y > maxY) maxY = y;
+            }
+          }
+        }
+
+        if (maxX > minX && maxY > minY) {
+          var pad = Math.max(2, Math.round((maxY - minY) * 0.06));
+          var sx = Math.max(0, minX - pad);
+          var sy = Math.max(0, minY - pad);
+          var sw = Math.min(w - sx, (maxX - minX + 1) + pad * 2);
+          var sh = Math.min(h - sy, (maxY - minY + 1) + pad * 2);
+
+          // 실제로 불필요한 여백이 15% 이상 존재할 때만 크롭 적용
+          if (sw < w * 0.88 || sh < h * 0.88) {
+            var out = document.createElement('canvas');
+            out.width = sw;
+            out.height = sh;
+            out.getContext('2d').drawImage(canvas, sx, sy, sw, sh, 0, 0, sw, sh);
+            img.setAttribute('data-trimmed', '1');
+            img.classList.add('is-trimmed');
+            img.src = out.toDataURL('image/png');
+          }
+        }
+      } catch (e) {
+        // file:// 프로토콜의 canvas taint 예외는 정상 동작이므로 무시하고 CSS 크기 유지
+      }
+    };
+  </script>
+
+  <style>
+    /* ========================================================================
+       1. DESIGN TOKENS & RESET
+       ======================================================================== */
+    :root {
+      --bg-page: #ffffff;
+      --bg-subtle: #f7f7f6;
+      --bg-note: #f4f4f2;
+      --text-primary: #141414;
+      --text-secondary: #555555;
+      --text-muted: #8a8a8a;
+      --border-light: #e8e8e6;
+      --border-mid: #d6d6d3;
+      --accent-dark: #111111;
+      --header-h: 72px;
+      --container-max: 1320px;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      font-family: 'Pretendard', 'Inter', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+      color: var(--text-primary);
+      background-color: var(--bg-page);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    body.no-scroll {
+      overflow: hidden;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    button {
+      font-family: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+
+    @media (min-width: 768px) {
+      .container {
+        padding: 0 42px;
+      }
+    }
+
+    @media (min-width: 1200px) {
+      .container {
+        padding: 0 56px;
+      }
+    }
+
+    /* ========================================================================
+       2. INTRO SPLASH (BIG.dk 스타일 미니멀 로고 인트로 · 하단 바 없음)
+       ======================================================================== */
+    .intro-splash {
+      position: fixed;
+      inset: 0;
+      z-index: 9000;
+      background-color: #000000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.85s var(--ease-out), visibility 0.85s var(--ease-out);
+      cursor: pointer;
+    }
+
+    .intro-splash.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .intro-logo-stage {
+      display: grid;
+      place-items: center;
+      width: 100%;
+      padding: 24px;
+    }
+
+    /* 1단계(SeOm) → 2단계(SPACE X SeOm) 순차 전환 레이어 */
+    .intro-step {
+      grid-area: 1 / 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transform: translateY(8px) scale(0.985);
+      mix-blend-mode: screen;
+      transition: opacity 0.65s var(--ease-out), transform 0.75s var(--ease-out);
+      pointer-events: none;
+    }
+
+    .intro-step.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .intro-step.is-exiting {
+      opacity: 0;
+      transform: translateY(-6px) scale(1.015);
+    }
+
+    .intro-logo-img {
+      width: clamp(210px, 38vw, 380px);
+      height: auto;
+      object-fit: contain;
+      filter: contrast(1.06);
+      user-select: none;
+    }
+
+    .intro-logo-img.is-seom {
+      width: clamp(230px, 40vw, 400px);
+    }
+
+    .intro-fallback-svg {
+      display: none;
+      width: clamp(200px, 36vw, 340px);
+      height: auto;
+      color: #ffffff;
+    }
+
+    .intro-fallback-svg.is-seom {
+      width: clamp(140px, 24vw, 220px);
+    }
+
+    /* ========================================================================
+       3. FIXED HEADER (스크롤 전 투명·화이트 로고 / 스크롤 후 화이트·블랙 로고)
+       ======================================================================== */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--header-h);
+      z-index: 500;
+      display: flex;
+      align-items: center;
+      transition: background-color 0.32s ease, border-color 0.32s ease;
+      border-bottom: 1px solid transparent;
+    }
+
+    /* 히어로 위(비스크롤)에서는 헤더 자체에 screen 블렌드를 걸어 검정 배경 로고가 사진에 투명 합성됨 */
+    .site-header.is-hero-overlay {
+      background-color: transparent;
+      mix-blend-mode: screen;
+    }
+
+    .site-header.is-solid {
+      background-color: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom-color: var(--border-light);
+      mix-blend-mode: normal;
+    }
+
+    .header-inner {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    @media (min-width: 768px) {
+      .header-inner {
+        padding: 0 42px;
+      }
+    }
+
+    @media (min-width: 1200px) {
+      .header-inner {
+        padding: 0 56px;
+      }
+    }
+
+    .header-brand-btn {
+      display: inline-flex;
+      align-items: center;
+      height: var(--header-h);
+      padding: 4px 0;
+      overflow: hidden;
+    }
+
+    /* 로컬 file:// (여백 미트림 원본) 기준: 충분한 크기로 표시 */
+    .header-logo-img {
+      height: 58px;
+      width: auto;
+      max-width: 260px;
+      object-fit: contain;
+      object-position: left center;
+      transition: filter 0.3s ease, opacity 0.25s ease;
+    }
+
+    @media (min-width: 768px) {
+      .header-logo-img {
+        height: 68px;
+        max-width: 380px;
+      }
+    }
+
+    /* 자동 여백 트림 성공 시 정사이즈 적용 */
+    .header-logo-img.is-trimmed {
+      height: 22px;
+      max-width: 160px;
+    }
+
+    @media (min-width: 768px) {
+      .header-logo-img.is-trimmed {
+        height: 28px;
+        max-width: 200px;
+      }
+    }
+
+    /* 흰색 헤더(is-solid)에서는 검정 배경+흰 글씨 로고를 반전+multiply로 선명한 검정 글씨화 */
+    .site-header.is-solid .header-logo-img {
+      filter: invert(1);
+      mix-blend-mode: multiply;
+    }
+
+    .header-logo-fallback {
+      display: none;
+      align-items: center;
+      height: 28px;
+      color: #ffffff;
+      transition: color 0.3s ease;
+    }
+
+    .site-header.is-solid .header-logo-fallback {
+      color: #141414;
+    }
+
+    /* 우측 2줄 미니멀 메뉴 버튼 */
+    .menu-toggle-btn {
+      width: 44px;
+      height: 44px;
+      margin-right: -10px;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border-radius: 999px;
+      transition: opacity 0.2s ease;
+    }
+
+    .menu-toggle-btn:hover {
+      opacity: 0.65;
+    }
+
+    .menu-line {
+      width: 22px;
+      height: 1.5px;
+      background-color: #ffffff;
+      transition: background-color 0.3s ease, transform 0.25s ease;
+    }
+
+    .site-header.is-solid .menu-line {
+      background-color: #141414;
+    }
+
+    /* ========================================================================
+       4. NAVIGATION DRAWER (우측 슬라이드 메뉴)
+       ======================================================================== */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 800;
+      background-color: rgba(0, 0, 0, 0.38);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+
+    .drawer-backdrop.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .nav-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(360px, 86vw);
+      z-index: 850;
+      background-color: #ffffff;
+      padding: 24px 28px 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transform: translateX(100%);
+      transition: transform 0.38s var(--ease-out);
+      box-shadow: -12px 0 36px rgba(0, 0, 0, 0.08);
+      overflow-y: auto;
+    }
+
+    .nav-drawer.is-open {
+      transform: translateX(0);
+    }
+
+    .drawer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .drawer-brand-label {
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .drawer-close-btn {
+      width: 38px;
+      height: 38px;
+      margin-right: -8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      color: var(--text-primary);
+      border-radius: 999px;
+      transition: background-color 0.2s ease;
+    }
+
+    .drawer-close-btn:hover {
+      background-color: var(--bg-subtle);
+    }
+
+    .drawer-nav-group {
+      margin-top: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .drawer-main-link {
+      text-align: left;
+      padding: 10px 0;
+      font-family: 'Inter', sans-serif;
+      font-size: 18px;
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      color: var(--text-primary);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .drawer-main-link:hover {
+      opacity: 0.55;
+      transform: translateX(4px);
+    }
+
+    .drawer-divider {
+      height: 1px;
+      background-color: var(--border-light);
+      margin: 22px 0 18px;
+    }
+
+    .drawer-sub-heading {
+      font-family: 'Inter', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .drawer-project-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .drawer-project-btn {
+      text-align: left;
+      padding: 8px 10px;
+      margin: 0 -10px;
+      font-family: 'Inter', 'Pretendard', sans-serif;
+      font-size: 13px;
+      color: var(--text-secondary);
+      border-radius: 6px;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .drawer-project-btn:hover,
+    .drawer-project-btn.is-active {
+      background-color: var(--bg-subtle);
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    .drawer-footer {
+      margin-top: 32px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-light);
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    /* ========================================================================
+       5. PAGE VIEW SWITCHING
+       ======================================================================== */
+    .page-view {
+      display: none;
+    }
+
+    .page-view.is-active {
+      display: block;
+    }
+
+    /* ========================================================================
+       6-1. HERO SECTION (고화질 격자 창문 배경 + 중앙 SPACE X SeOm 로고)
+       ======================================================================== */
+    .hero-section {
+      position: relative;
+      width: 100%;
+      height: 100svh;
+      min-height: 580px;
+      background-color: #161513;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-bg-wrap {
+      position: absolute;
+      inset: 0;
+    }
+
+    .hero-bg-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      filter: contrast(1.03) brightness(0.92);
+    }
+
+    .hero-bg-fallback {
+      display: none;
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 45%, #312c24 0%, #141310 75%);
+      align-items: center;
+      justify-content: center;
+      color: rgba(255, 255, 255, 0.35);
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.2em;
+    }
+
+    .hero-vignette {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(0, 0, 0, 0.34) 0%,
+        rgba(0, 0, 0, 0.14) 45%,
+        rgba(0, 0, 0, 0.36) 100%
+      );
+      pointer-events: none;
+    }
+
+    /* z-index 없이 부모 위 자연 배치 + 자체 screen 블렌드로 검정 배경 로고 완벽 투명 합성 */
+    .hero-center-brand {
+      position: relative;
+      padding: 0 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      mix-blend-mode: screen;
+      pointer-events: none;
+    }
+
+    .hero-brand-img {
+      width: clamp(210px, 38vw, 430px);
+      height: auto;
+      object-fit: contain;
+      user-select: none;
+    }
+
+    .hero-brand-fallback {
+      display: none;
+      color: #ffffff;
+      width: clamp(220px, 38vw, 390px);
+    }
+
+    .hero-scroll-cue {
+      position: absolute;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: rgba(255, 255, 255, 0.72);
+      font-family: 'Inter', sans-serif;
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      transition: color 0.25s ease, transform 0.25s ease;
+    }
+
+    .hero-scroll-cue:hover {
+      color: #ffffff;
+      transform: translate(-50%, 2px);
+    }
+
+    .hero-scroll-line {
+      width: 1px;
+      height: 28px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0));
+    }
+
+    /* ========================================================================
+       6-2. ABOUT SECTION (소개글 | 모바일·PC 모두 가로 나란히: 포트레이트 + 누끼 더블 로고)
+       ======================================================================== */
+    .about-section {
+      padding: 88px 0 72px;
+      background-color: var(--bg-page);
+      overflow-x: clip;
+    }
+
+    @media (min-width: 960px) {
+      .about-section {
+        padding: 112px 0 88px;
+      }
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    @media (min-width: 960px) {
+      .about-grid {
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+        gap: 64px;
+      }
+    }
+
+    .section-eyebrow {
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      color: var(--text-primary);
+      margin-bottom: 22px;
+      text-transform: uppercase;
+    }
+
+    .about-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .about-copy p {
+      font-size: 14px;
+      line-height: 1.9;
+      color: #3d3d3d;
+      word-break: keep-all;
+      text-indent: 0.6em;
+    }
+
+    @media (min-width: 768px) {
+      .about-copy p {
+        font-size: 14.5px;
+      }
+    }
+
+    /* 모바일·PC 모두 인물 사진 + 더블 SeOm 로고가 가로로 나란히 정렬 */
+    .about-media-row {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 12px;
+      width: 100%;
+    }
+
+    @media (min-width: 768px) {
+      .about-media-row {
+        gap: 28px;
+        justify-content: flex-end;
+      }
+    }
+
+    .about-portrait-box {
+      flex: 0 0 auto;
+      width: clamp(98px, 28vw, 150px);
+      aspect-ratio: 4 / 5;
+      background-color: var(--bg-subtle);
+      overflow: hidden;
+      position: relative;
+    }
+
+    @media (min-width: 768px) {
+      .about-portrait-box {
+        width: 168px;
+      }
+    }
+
+    .about-portrait-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .about-portrait-fallback {
+      display: none;
+      width: 100%;
+      height: 100%;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Inter', sans-serif;
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      text-align: center;
+      padding: 8px;
+    }
+
+    .about-double-logo-box {
+      flex: 1 1 auto;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .about-double-logo-img {
+      width: 100%;
+      max-width: 260px;
+      height: auto;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+      transform: scale(1.12);
+      transform-origin: center center;
+    }
+
+    @media (min-width: 768px) {
+      .about-double-logo-img {
+        max-width: 300px;
+        transform: none;
+      }
+    }
+
+    .about-double-logo-fallback {
+      display: none;
+      width: 100%;
+      max-width: 240px;
+      color: #444444;
+    }
+
+    /* ========================================================================
+       6-3. ALL PROJECT SECTION (6개 프로젝트 썸네일 그리드)
+       ======================================================================== */
+    .projects-section {
+      padding: 40px 0 112px;
+      background-color: var(--bg-page);
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 26px 14px;
+    }
+
+    @media (min-width: 640px) {
+      .project-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 32px 18px;
+      }
+    }
+
+    @media (min-width: 1080px) {
+      .project-grid {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: 28px 16px;
+      }
+    }
+
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .project-thumb-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      background-color: #f4f4f3;
+      border: 1px solid #ececea;
+      overflow: hidden;
+      transition: transform 0.4s var(--ease-out), box-shadow 0.4s var(--ease-out);
+    }
+
+    .project-card:hover .project-thumb-wrap {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.06);
+    }
+
+    .project-thumb-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s var(--ease-out);
+    }
+
+    .project-thumb-img.is-contain {
+      object-fit: contain;
+      background-color: #ffffff;
+    }
+
+    .project-card:hover .project-thumb-img {
+      transform: scale(1.03);
+    }
+
+    .project-thumb-fallback {
+      display: none;
+      width: 100%;
+      height: 100%;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 14px;
+      color: var(--text-muted);
+      font-family: 'Inter', sans-serif;
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-align: center;
+    }
+
+    .project-card-caption {
+      margin-top: 13px;
+      font-family: 'Inter', 'Pretendard', sans-serif;
+      font-size: 11px;
+      line-height: 1.5;
+      color: var(--text-secondary);
+      letter-spacing: 0.01em;
+      transition: color 0.2s ease;
+    }
+
+    .project-card:hover .project-card-caption {
+      color: var(--text-primary);
+    }
+
+    /* ========================================================================
+       6-4. CONTACT FOOTER
+       ======================================================================== */
+    .contact-footer {
+      border-top: 1px solid var(--border-light);
+      padding: 44px 0 64px;
+      background-color: var(--bg-page);
+    }
+
+    .footer-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    @media (min-width: 768px) {
+      .footer-grid {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+      }
+    }
+
+    .footer-left {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+    }
+
+    .footer-name-kr {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .footer-copy-btn {
+      font-family: 'Inter', 'Pretendard', sans-serif;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      padding: 2px 0;
+      transition: color 0.2s ease;
+      text-align: left;
+    }
+
+    .footer-copy-btn:hover {
+      color: var(--text-primary);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .footer-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+    }
+
+    @media (min-width: 768px) {
+      .footer-right {
+        align-items: flex-end;
+        text-align: right;
+      }
+    }
+
+    .footer-name-en {
+      font-family: 'Inter', sans-serif;
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--text-primary);
+    }
+
+    .footer-address {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* ========================================================================
+       7. ARCHIVE DETAIL PAGE (세부 페이지)
+       ======================================================================== */
+    .archive-page {
+      padding-top: calc(var(--header-h) + 28px);
+      padding-bottom: 96px;
+      min-height: 100vh;
+      background-color: var(--bg-page);
+    }
+
+    .archive-top-bar {
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--border-light);
+      margin-bottom: 24px;
+    }
+
+    .back-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border: 1px solid var(--border-light);
+      border-radius: 999px;
+      font-family: 'Inter', sans-serif;
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: var(--text-secondary);
+      background-color: #ffffff;
+      transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .back-pill-btn:hover {
+      border-color: var(--text-primary);
+      color: var(--text-primary);
+    }
+
+    /* 프로젝트 전환 탭 */
+    .archive-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 28px;
+    }
+
+    .archive-tab-btn {
+      padding: 8px 14px;
+      border: 1px solid var(--border-light);
+      border-radius: 6px;
+      font-family: 'Inter', 'Pretendard', sans-serif;
+      font-size: 12px;
+      color: var(--text-secondary);
+      background-color: #ffffff;
+      transition: all 0.2s ease;
+    }
+
+    .archive-tab-btn:hover {
+      border-color: var(--border-mid);
+      color: var(--text-primary);
+    }
+
+    .archive-tab-btn.is-active {
+      background-color: var(--accent-dark);
+      border-color: var(--accent-dark);
+      color: #ffffff;
+      font-weight: 500;
+    }
+
+    /* 2단 아카이브 레이아웃 (좌: 사진 / 우: 설명 및 스펙) */
+    .archive-split {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (min-width: 960px) {
+      .archive-split {
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+        gap: 28px;
+      }
+    }
+
+    /* 좌측 사진 패널 (상단 바 제거, 깔끔한 갤러리 프레임) */
+    .archive-visual-panel {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      padding: 28px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 440px;
+    }
+
+    @media (min-width: 960px) {
+      .archive-visual-panel {
+        position: sticky;
+        top: calc(var(--header-h) + 24px);
+        padding: 40px 32px;
+        min-height: 600px;
+      }
+    }
+
+    .archive-single-stage {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .archive-main-img {
+      max-width: 100%;
+      max-height: 540px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.06);
+    }
+
+    .archive-img-fallback {
+      display: none;
+      width: 100%;
+      min-height: 320px;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 24px;
+      border: 1px dashed var(--border-mid);
+      color: var(--text-muted);
+      font-family: 'Inter', 'Pretendard', sans-serif;
+      font-size: 12px;
+      text-align: center;
+    }
+
+    /* 다중 이미지 가로 슬라이더 (SPACE VIEW 6장, SET VIEW 2장, UNIT B 2장) */
+    .carousel-shell {
+      width: 100%;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .carousel-shell.is-active {
+      display: flex;
+    }
+
+    .carousel-viewport {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      touch-action: pan-y;
+      user-select: none;
+      cursor: grab;
+    }
+
+    .carousel-viewport:active {
+      cursor: grabbing;
+    }
+
+    .carousel-track {
+      display: flex;
+      width: 100%;
+      transition: transform 0.42s var(--ease-out);
+      will-change: transform;
+    }
+
+    .carousel-track.is-dragging {
+      transition: none;
+    }
+
+    .carousel-slide {
+      flex: 0 0 100%;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+    }
+
+    .carousel-slide img {
+      max-width: 100%;
+      max-height: 540px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      pointer-events: none;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.06);
+    }
+
+    .carousel-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      background-color: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(0, 0, 0, 0.1);
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      z-index: 4;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .carousel-arrow:hover {
+      background-color: #ffffff;
+      transform: translateY(-50%) scale(1.05);
+    }
+
+    .carousel-arrow.prev {
+      left: 10px;
+    }
+
+    .carousel-arrow.next {
+      right: 10px;
+    }
+
+    .carousel-meta-bar {
+      margin-top: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .carousel-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .carousel-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background-color: #cfcfcc;
+      transition: all 0.25s ease;
+    }
+
+    .carousel-dot.is-active {
+      width: 20px;
+      background-color: var(--accent-dark);
+    }
+
+    .carousel-counter {
+      font-family: 'Inter', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+    }
+
+    /* 다중 뷰 전환 버튼 (예: OFFPRINT POSTER / SPACE VIEW) */
+    .view-switch-row {
+      margin-top: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .view-switch-btn {
+      padding: 8px 15px;
+      border: 1px solid var(--border-mid);
+      border-radius: 4px;
+      background-color: #ffffff;
+      font-family: 'Inter', sans-serif;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: var(--text-secondary);
+      transition: all 0.2s ease;
+    }
+
+    .view-switch-btn:hover {
+      border-color: var(--accent-dark);
+      color: var(--text-primary);
+    }
+
+    .view-switch-btn.is-active {
+      background-color: var(--accent-dark);
+      border-color: var(--accent-dark);
+      color: #ffffff;
+    }
+
+    /* 우측 정보·스펙 패널 */
+    .archive-info-panel {
+      background-color: #ffffff;
+      border: 1px solid var(--border-light);
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* 상단 바: 좌측 프로젝트 제목, 우측 연도(2026) */
+    .archive-info-header {
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    @media (min-width: 768px) {
+      .archive-info-header {
+        padding: 22px 30px;
+      }
+    }
+
+    .archive-project-title {
+      font-family: 'Inter', 'Pretendard', sans-serif;
+      font-size: clamp(18px, 2.2vw, 22px);
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+      line-height: 1.35;
+    }
+
+    .archive-project-year {
+      flex-shrink: 0;
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+    }
+
+    .archive-info-body {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    @media (min-width: 768px) {
+      .archive-info-body {
+        padding: 28px 30px 30px;
+      }
+    }
+
+    /* 작은 소제목: 가구 프로젝트 3종에만 표시 */
+    .archive-category-tag {
+      font-family: 'Inter', sans-serif;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-bottom: -8px;
+    }
+
+    .archive-lead-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .archive-lead-group p {
+      font-size: 13.5px;
+      line-height: 1.85;
+      color: #333333;
+      word-break: keep-all;
+    }
+
+    /* 스토리/콘셉트 에디토리얼 블록 (Headspace / 할머니의 소쿠리 / OFFPRINT) */
+    .editorial-block {
+      padding-top: 16px;
+      border-top: 1px solid #efefe9;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .editorial-block-label {
+      font-family: 'Inter', 'Pretendard', sans-serif;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: var(--text-primary);
+      text-transform: uppercase;
+    }
+
+    .editorial-block p {
+      font-size: 13.5px;
+      line-height: 1.85;
+      color: #424242;
+      word-break: keep-all;
+    }
+
+    /* DESIGN NOTE 박스: 라운드 제거(border-radius: 0) */
+    .design-note-box {
+      background-color: var(--bg-note);
+      border-radius: 0;
+      padding: 20px 22px;
+    }
+
+    .design-note-title {
+      font-family: 'Inter', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+      text-transform: uppercase;
+    }
+
+    .design-note-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .design-note-list li {
+      position: relative;
+      padding-left: 14px;
+      font-size: 13px;
+      line-height: 1.75;
+      color: #363636;
+      word-break: keep-all;
+    }
+
+    .design-note-list li::before {
+      content: '•';
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: #666666;
+    }
+
+    /* 스펙 리스트 */
+    .spec-list {
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .spec-row {
+      display: grid;
+      grid-template-columns: 96px 1fr;
+      gap: 14px;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--border-light);
+      align-items: baseline;
+    }
+
+    @media (min-width: 768px) {
+      .spec-row {
+        grid-template-columns: 112px 1fr;
+      }
+    }
+
+    @media (max-width: 400px) {
+      .spec-row {
+        grid-template-columns: 84px 1fr;
+        gap: 10px;
+      }
+    }
+
+    .spec-row:last-child {
+      border-bottom: none;
+      padding-bottom: 2px;
+    }
+
+    .spec-key {
+      font-family: 'Inter', sans-serif;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .spec-val {
+      font-family: 'Inter', 'Pretendard', sans-serif;
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--text-primary);
+      white-space: pre-line;
+      word-break: keep-all;
+    }
+
+    /* 하단 이전/다음 프로젝트 이동 바 */
+    .archive-bottom-nav {
+      margin-top: 48px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .archive-nav-btn {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      max-width: 48%;
+      transition: opacity 0.2s ease;
+    }
+
+    .archive-nav-btn:hover {
+      opacity: 0.6;
+    }
+
+    .archive-nav-btn.is-next {
+      align-items: flex-end;
+      text-align: right;
+    }
+
+    .archive-nav-dir {
+      font-family: 'Inter', sans-serif;
+      font-size: 10.5px;
+      letter-spacing: 0.14em;
+      color: var(--text-muted);
+    }
+
+    .archive-nav-name {
+      font-family: 'Inter', 'Pretendard', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    /* ========================================================================
+       8. PREVIEW ASSET CONNECTOR (미리보기 창용 로컬 사진·로고 연결 도구)
+       ======================================================================== */
+    .asset-fab {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 420;
+      padding: 9px 14px;
+      border-radius: 999px;
+      background-color: rgba(20, 20, 20, 0.84);
+      color: #ffffff;
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.16);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .asset-fab:hover {
+      background-color: #000000;
+      transform: translateY(-2px);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 950;
+      background-color: rgba(0, 0, 0, 0.48);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+
+    .modal-backdrop.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .asset-modal {
+      width: 100%;
+      max-width: 620px;
+      max-height: 85vh;
+      background-color: #ffffff;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.24);
+    }
+
+    .asset-modal-head {
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .asset-modal-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .asset-modal-body {
+      padding: 18px 22px 22px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .asset-bulk-box {
+      background-color: var(--bg-subtle);
+      border: 1px dashed var(--border-mid);
+      border-radius: 8px;
+      padding: 16px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .asset-bulk-desc {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    .asset-bulk-btn {
+      padding: 8px 16px;
+      border-radius: 6px;
+      background-color: var(--accent-dark);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .asset-slot-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .asset-slot-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+    }
+
+    .asset-slot-info {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .asset-slot-label {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .asset-slot-key {
+      font-family: 'Inter', monospace;
+      font-size: 11px;
+      color: var(--text-muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .asset-slot-btn {
+      flex-shrink: 0;
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border-mid);
+      font-size: 11.5px;
+      color: var(--text-primary);
+      background-color: #ffffff;
+    }
+
+    .asset-slot-btn.is-linked {
+      background-color: #eef7f0;
+      border-color: #b7dfc0;
+      color: #1f6b33;
+      font-weight: 500;
+    }
+
+    /* ========================================================================
+       9. TOAST NOTIFICATION (alert 대체 메시지 박스)
+       ======================================================================== */
+    .toast-box {
+      position: fixed;
+      left: 50%;
+      bottom: 28px;
+      transform: translate(-50%, 16px);
+      z-index: 1200;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background-color: rgba(18, 18, 18, 0.92);
+      color: #ffffff;
+      font-size: 12.5px;
+      letter-spacing: 0.01em;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    .toast-box.is-show {
+      opacity: 1;
+      visibility: visible;
+      transform: translate(-50%, 0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ======================================================================
+       INTRO SPLASH SCREEN (SeOm → SPACE X SeOm 순차 등장 · 클릭 시 즉시 스킵)
+       ====================================================================== -->
+  <div id="introSplash" class="intro-splash" role="presentation" title="클릭하여 입장">
+    <div class="intro-logo-stage">
+      <!-- Step 1: SeOm -->
+      <div id="introStep1" class="intro-step">
+        <img
+          id="introSeomImg"
+          class="intro-logo-img is-seom"
+          src="./로고 seOm.png"
+          data-orig-src="./로고 seOm.png"
+          data-asset-key="로고 seOm.png"
+          alt="SeOm"
+          onload="window.__handleImgLoad(this)"
+          onerror="window.__handleImgError(this)"
+        />
+        <div class="img-fallback intro-fallback-svg is-seom" data-display="block">
+          <svg viewBox="0 0 220 72" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="SeOm">
+            <text x="110" y="46" text-anchor="middle" fill="currentColor" font-family="Georgia, serif" font-size="34" letter-spacing="8" font-weight="400">SeOm</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Step 2: SPACE X SeOm -->
+      <div id="introStep2" class="intro-step">
+        <img
+          id="introLogoImg"
+          class="intro-logo-img"
+          src="./로고 검정.png"
+          data-orig-src="./로고 검정.png"
+          data-asset-key="로고 검정.png"
+          alt="SPACE X SeOm"
+          onload="window.__handleImgLoad(this)"
+          onerror="window.__handleImgError(this)"
+        />
+        <div class="img-fallback intro-fallback-svg" data-display="block">
+          <svg viewBox="0 0 360 72" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="SPACE X SeOm">
+            <text x="180" y="45" text-anchor="middle" fill="currentColor" font-family="Inter, serif" font-size="24" letter-spacing="8" font-weight="300">SPACE × SeOm</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       FIXED SITE HEADER
+       ====================================================================== -->
+  <header id="siteHeader" class="site-header is-hero-overlay">
+    <div class="header-inner">
+      <button id="headerBrandBtn" class="header-brand-btn" type="button" aria-label="홈으로 이동">
+        <img
+          id="headerLogoImg"
+          class="header-logo-img"
+          src="./로고 seOm.png"
+          data-orig-src="./로고 seOm.png"
+          data-asset-key="로고 seOm.png"
+          alt="SeOm"
+          onload="window.__handleImgLoad(this)"
+          onerror="window.__handleImgError(this)"
+        />
+        <span class="img-fallback header-logo-fallback" data-display="inline-flex">
+          <svg width="86" height="26" viewBox="0 0 110 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="SeOm">
+            <text x="0" y="23" fill="currentColor" font-family="Georgia, serif" font-size="23" letter-spacing="4">SeOm</text>
+          </svg>
+        </span>
+      </button>
+
+      <button id="menuToggleBtn" class="menu-toggle-btn" type="button" aria-label="메뉴 열기">
+        <span class="menu-line"></span>
+        <span class="menu-line"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ======================================================================
+       RIGHT NAVIGATION DRAWER
+       ====================================================================== -->
+  <div id="drawerBackdrop" class="drawer-backdrop"></div>
+  <aside id="navDrawer" class="nav-drawer" aria-label="사이트 내비게이션">
+    <div>
+      <div class="drawer-top">
+        <span class="drawer-brand-label">SPACE × SeOm</span>
+        <button id="drawerCloseBtn" class="drawer-close-btn" type="button" aria-label="메뉴 닫기">&times;</button>
+      </div>
+
+      <nav class="drawer-nav-group">
+        <button class="drawer-main-link" type="button" data-nav-target="projects">ALL PROJECT</button>
+        <button class="drawer-main-link" type="button" data-nav-target="about">ABOUT</button>
+        <button class="drawer-main-link" type="button" data-nav-target="contact">CONTACT</button>
+      </nav>
+
+      <div class="drawer-divider"></div>
+
+      <div class="drawer-sub-heading">PROJECT ARCHIVE</div>
+      <div id="drawerProjectList" class="drawer-project-list"></div>
+    </div>
+
+    <div class="drawer-footer">
+      <div><strong>SEORIM CHOI</strong> · 최서림</div>
+      <div>pine79898@gachon.ac.kr</div>
+      <div>+82 10-5406-1261</div>
+    </div>
+  </aside>
+
+  <!-- ======================================================================
+       MAIN HOME VIEW
+       ====================================================================== -->
+  <main id="homePage" class="page-view is-active">
+
+    <!-- 1. HERO -->
+    <section id="hero" class="hero-section">
+      <div class="hero-bg-wrap">
+        <img
+          id="heroBgImg"
+          class="hero-bg-img"
+          src="./hero-bg.png"
+          data-orig-src="./hero-bg.png"
+          data-asset-key="hero-bg.png"
+          alt="SPACE X SeOm 메인 배경"
+          onload="window.__handleImgLoad(this)"
+          onerror="window.__handleImgError(this)"
+        />
+        <div class="img-fallback hero-bg-fallback" data-display="flex">BACKGROUND PHOTO</div>
+      </div>
+
+      <div class="hero-vignette"></div>
+
+      <div class="hero-center-brand">
+        <img
+          id="heroBrandImg"
+          class="hero-brand-img"
+          src="./로고 검정.png"
+          data-orig-src="./로고 검정.png"
+          data-asset-key="로고 검정.png"
+          alt="SPACE X SeOm"
+          onload="window.__handleImgLoad(this)"
+          onerror="window.__handleImgError(this)"
+        />
+        <div class="img-fallback hero-brand-fallback" data-display="block">
+          <svg viewBox="0 0 380 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="SPACE X SeOm">
+            <text x="190" y="48" text-anchor="middle" fill="currentColor" font-family="Inter, Georgia, serif" font-size="25" letter-spacing="8" font-weight="300">SPACE × SeOm</text>
+          </svg>
+        </div>
+      </div>
+
+      <button id="heroScrollBtn" class="hero-scroll-cue" type="button" aria-label="소개 섹션으로 스크롤">
+        <span>SCROLL</span>
+        <span class="hero-scroll-line"></span>
+      </button>
+    </section>
+
+    <!-- 2. ABOUT -->
+    <section id="about" class="about-section">
+      <div class="container">
+        <div class="about-grid">
+          <div>
+            <h2 class="section-eyebrow">ABOUT</h2>
+            <div class="about-copy">
+              <p>공간은 단순히 머무는 물리적 틀을 넘어, 사용자의 시간과 감각이 축적되는 매개체입니다. 빛의 결, 재료의 물성, 일상의 동선 속에서 자연스럽게 스며드는 여백과 균형을 탐구합니다.</p>
+              <p>어떠한 작은 차이가 만들어내는 공간의 변화에 주목하며, 사람들에게 새로운 경험을 전달하는 어떠한 공간을 만들어갑니다.</p>
+            </div>
+          </div>
+
+          <div class="about-media-row">
+            <div class="about-portrait-box">
+              <img
+                id="aboutPortraitImg"
+                class="about-portrait-img"
+                src="./KakaoTalk_20261218_052241038_05.jpg"
+                data-orig-src="./KakaoTalk_20261218_052241038_05.jpg"
+                data-asset-key="KakaoTalk_20261218_052241038_05.jpg"
+                alt="최서림 포트레이트"
+                onload="window.__handleImgLoad(this)"
+                onerror="window.__handleImgError(this)"
+              />
+              <div class="img-fallback about-portrait-fallback" data-display="flex">PORTRAIT</div>
+            </div>
+
+            <div class="about-double-logo-box">
+              <img
+                id="aboutDoubleLogoImg"
+                class="about-double-logo-img"
+                src="./하얀 로고.png"
+                data-orig-src="./하얀 로고.png"
+                data-asset-key="하얀 로고.png"
+                alt="SeOm 더블 로고"
+                onload="window.__handleImgLoad(this)"
+                onerror="window.__handleImgError(this)"
+              />
+              <div class="img-fallback about-double-logo-fallback" data-display="block">
+                <svg viewBox="0 0 280 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="SeOm">
+                  <text x="16" y="52" fill="#4a4a4a" font-family="Georgia, serif" font-size="34" letter-spacing="8">SeOm</text>
+                  <text x="112" y="96" fill="#c2c2c2" font-family="Georgia, serif" font-size="34" letter-spacing="8">SeOm</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ALL PROJECT -->
+    <section id="projects" class="projects-section">
+      <div class="container">
+        <h2 class="section-eyebrow">ALL PROJECT</h2>
+        <div id="homeProjectGrid" class="project-grid"></div>
+      </div>
+    </section>
+
+    <!-- 4. CONTACT FOOTER -->
+    <footer id="contact" class="contact-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-left">
+            <div class="footer-name-kr">최서림</div>
+            <button class="footer-copy-btn" type="button" data-copy="pine79898@gachon.ac.kr">pine79898@gachon.ac.kr</button>
+            <button class="footer-copy-btn" type="button" data-copy="+82 10-5406-1261">+82 10-5406-1261</button>
+          </div>
+          <div class="footer-right">
+            <div class="footer-name-en">SEORIM CHOI</div>
+            <div class="footer-address">경기 성남시 수정구 성남대로 1342 (가천대학교 글로벌캠퍼스)</div>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- ======================================================================
+       ARCHIVE DETAIL VIEW (세부 페이지)
+       ====================================================================== -->
+  <section id="archivePage" class="page-view archive-page" aria-label="프로젝트 상세 아카이브">
+    <div class="container">
+      <div class="archive-top-bar">
+        <button id="backToHomeBtn" class="back-pill-btn" type="button">
+          <span>&larr;</span>
+          <span>ALL PROJECT</span>
+        </button>
+      </div>
+
+      <!-- 프로젝트 선택 탭 -->
+      <div id="archiveTabs" class="archive-tabs" role="tablist"></div>
+
+      <!-- 좌측 사진 · 우측 텍스트/스펙 -->
+      <div class="archive-split">
+        <div class="archive-visual-panel">
+          <!-- 단일 이미지 뷰 -->
+          <div id="archiveSingleStage" class="archive-single-stage">
+            <img
+              id="archiveMainImg"
+              class="archive-main-img"
+              src=""
+              alt=""
+              onload="window.__handleImgLoad(this)"
+              onerror="window.__handleImgError(this)"
+            />
+            <div id="archiveSingleFallback" class="img-fallback archive-img-fallback" data-display="flex">
+              <strong id="archiveFallbackTitle">IMAGE</strong>
+              <span>사진 파일을 같은 폴더에 넣거나 우측 하단 '내 사진·로고 연결하기'로 불러오세요.</span>
+            </div>
+          </div>
+
+          <!-- 다중 이미지 가로 슬라이더 뷰 -->
+          <div id="spaceCarouselShell" class="carousel-shell">
+            <div id="spaceCarouselViewport" class="carousel-viewport">
+              <div id="spaceCarouselTrack" class="carousel-track"></div>
+              <button id="carouselPrevBtn" class="carousel-arrow prev" type="button" aria-label="이전 사진">&lsaquo;</button>
+              <button id="carouselNextBtn" class="carousel-arrow next" type="button" aria-label="다음 사진">&rsaquo;</button>
+            </div>
+            <div class="carousel-meta-bar">
+              <div id="carouselDots" class="carousel-dots"></div>
+              <span id="carouselCounter" class="carousel-counter">1 / 1</span>
+            </div>
+          </div>
+
+          <!-- 다중 컷 전환 버튼 (예: OFFPRINT POSTER / SPACE VIEW) -->
+          <div id="viewSwitchRow" class="view-switch-row"></div>
+        </div>
+
+        <article class="archive-info-panel">
+          <div class="archive-info-header">
+            <h1 id="archiveProjectTitle" class="archive-project-title"></h1>
+            <span id="archiveProjectYear" class="archive-project-year"></span>
+          </div>
+
+          <div class="archive-info-body">
+            <!-- 가구 프로젝트 3종에서만 표시 -->
+            <div id="archiveCategoryTag" class="archive-category-tag"></div>
+
+            <!-- 도입 문단 -->
+            <div id="archiveLeadGroup" class="archive-lead-group"></div>
+
+            <!-- 상단 스토리 블록 (Headspace / 할머니의 소쿠리 등) -->
+            <div id="archiveIntroBlock" class="editorial-block" style="display:none;"></div>
+
+            <!-- DESIGN NOTE 박스 (직각 모서리) -->
+            <div id="archiveNoteBox" class="design-note-box">
+              <div id="archiveNoteTitle" class="design-note-title">DESIGN NOTE</div>
+              <ul id="archiveNoteList" class="design-note-list"></ul>
+            </div>
+
+            <!-- 하단 스토리 블록 (OFFPRINT 등) -->
+            <div id="archiveOutroBlock" class="editorial-block" style="display:none;"></div>
+
+            <!-- 스펙 표 -->
+            <div id="archiveSpecList" class="spec-list"></div>
+          </div>
+        </article>
+      </div>
+
+      <!-- 하단 이전/다음 프로젝트 이동 -->
+      <div class="archive-bottom-nav">
+        <button id="archivePrevProjectBtn" class="archive-nav-btn" type="button">
+          <span class="archive-nav-dir">&larr; PREVIOUS</span>
+          <span id="archivePrevProjectName" class="archive-nav-name"></span>
+        </button>
+
+        <button id="archiveNextProjectBtn" class="archive-nav-btn is-next" type="button">
+          <span class="archive-nav-dir">NEXT &rarr;</span>
+          <span id="archiveNextProjectName" class="archive-nav-name"></span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       PREVIEW LOCAL ASSET CONNECTOR (미리보기용 사진·로고 연결 모달)
+       ====================================================================== -->
+  <button id="assetFabBtn" class="asset-fab" type="button">내 사진·로고 연결하기</button>
+
+  <div id="assetModalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="assetModalTitle">
+    <div class="asset-modal">
+      <div class="asset-modal-head">
+        <h3 id="assetModalTitle" class="asset-modal-title">내 사진·로고 미리보기 연결</h3>
+        <button id="assetModalCloseBtn" class="drawer-close-btn" type="button" aria-label="창 닫기">&times;</button>
+      </div>
+      <div class="asset-modal-body">
+        <div class="asset-bulk-box">
+          <p class="asset-bulk-desc">
+            내 PC 폴더의 사진과 로고 파일을 한꺼번에 선택하면 파일명을 인식해 자동으로 연결합니다.<br />
+            (로컬 폴더에서 직접 <code>index.html</code>을 열면 별도 연결 없이 자동으로 표시됩니다.)
+          </p>
+          <button id="bulkAssetBtn" class="asset-bulk-btn" type="button">여러 사진·로고 한 번에 선택</button>
+          <input id="bulkAssetInput" type="file" accept="image/*" multiple style="display:none;" />
+        </div>
+        <div id="assetSlotList" class="asset-slot-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Message -->
+  <div id="toastBox" class="toast-box" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ----------------------------------------------------------------------
+         1. 프로젝트 및 메인 카드 데이터 정의
+         ---------------------------------------------------------------------- */
+      const projectsData = [
+        {
+          id: 'brand-space',
+          title: '3-2 BRAND SPACE MARKETING',
+          category: '', // 가구 프로젝트만 소제목 표시
+          year: '2026',
+          images: [
+            {
+              src: './KakaoTalk_20261218_052241038_04.jpg',
+              label: 'OFFPRINT POSTER'
+            },
+            {
+              src: './KakaoTalk_20261220_005331819_05.jpg',
+              label: 'SPACE VIEW',
+              slides: [
+                { src: './KakaoTalk_20261220_005331819_05.jpg', alt: '3-2 BRAND SPACE MARKETING — 외관 및 원형 천창 라운지 (1/6)' },
+                { src: './KakaoTalk_20261220_005331819_04.jpg', alt: '3-2 BRAND SPACE MARKETING — 천창 복도 및 수공간 툇마루 (2/6)' },
+                { src: './KakaoTalk_20261220_005331819_03.jpg', alt: '3-2 BRAND SPACE MARKETING — 티룸 및 대나무 그림자 벤치 (3/6)' },
+                { src: './KakaoTalk_20261220_005331819_02.jpg', alt: '3-2 BRAND SPACE MARKETING — 대나무 정원 프레임 및 테이블 (4/6)' },
+                { src: './KakaoTalk_20261220_005331819_01.jpg', alt: '3-2 BRAND SPACE MARKETING — Site Plan 및 B1 Floor Plan (5/6)' },
+                { src: './KakaoTalk_20261220_005331819.jpg', alt: '3-2 BRAND SPACE MARKETING — B2 Floor Plan 및 단면도 (6/6)' }
+              ]
+            }
+          ],
+          leadLines: [
+            '가천대학교 실내건축학전공 3학년 2학기 프로젝트 전시 <OFFPRINT>입니다. <OFFPRINT> 전시를 통해 <Headspace>의 공간을 선보입니다.'
+          ],
+          introBlock: {
+            label: 'Headspace',
+            paragraphs: [
+              ['‘명상은 거창하지 않다. 누구나 언제든 할 수 있다.’', '<Headspace> BI가 담긴 공간.'],
+              ['지금, 당신은 어떤 감각을 느끼고 있나요?', '옷이 피부에 닿는 느낌, 신발의 조임, 호흡.'],
+              ['명상은 어렵지 않습니다. 무언가를 덜어냈을 때 비로소 드러나는 감각들. 그저 바라보고, 느끼고, 있는 그대로 받아들이는 것이 명상의 시작입니다.'],
+              ['우리는 그저 ‘덜어냄’을 통해서 명상의 효과에 접근할 수 있습니다. 단차와 그 사이 형성되는 틈, 다른 요소를 덜어내고 틈 사이로 집중했을 때 비로소 보이는 있는 그대로의 가치에 명상을 더해봅니다.']
+            ]
+          },
+          noteTitle: 'HEADSPACE · DESIGN NOTE',
+          points: [
+            '사이트 경사로 인해 형성된 단차와 수평적 틈을 통해 자연광이 공간 안으로 들도록 계획',
+            '틈 사이로 들어오는 자연광이 목재 기둥과 미네랄 미장 벽면을 타고 시간대에 따라 다른 공간의 표정을 형성하도록 계획. 이를 통해 시간과 자연의 흐름을 있는 그대로 경험',
+            '수평적 틈을 따라 이어지는 경행공간을 걸으며 빛을 직접 밟고 마주하도록 감각을 확장',
+            '수공간을 따라 내려가는 경사로를 통해 물과 점차 가까워지며 수면의 흐름과 윤슬에 집중하도록 계획',
+            '객실 지붕 사이에 틈을 두어 자연광이 내부 깊숙이 은은하게 스며들도록 계획',
+            '툇마루에 앉아 도시의 풍경을 한 걸음 물러서 바라보며, 일상에서 벗어나 주변과 자신을 차분히 마주하는 경험'
+          ],
+          outroBlock: {
+            label: 'OFFPRINT',
+            paragraphs: [
+              ['공간과 사람은 서로 만나 새로운 의미와 이야기를 만들어냅니다. 그 안에서 경험한 순간과 감정은 하나의 흔적으로 남아 각자의 기억 속에 기록됩니다.'],
+              ['<OFFPRINT>는 공간에서 비롯된 다양한 경험과 그 안에 담긴 이야기를 하나의 기록으로 남기고, 그곳에서 만들어진 의미와 가치를 각자의 기억 속에 간직해 간다는 뜻을 담고 있습니다.']
+            ]
+          },
+          specs: [
+            { key: 'TYPE', val: 'Brand Space / Exhibition Design' },
+            { key: 'LOCATION', val: 'Architecture site — 서울특별시 종로구 청운동 8-3\nExhibition site — 코너스톤 스페이스 (서울 성동구)' },
+            { key: 'PERIOD', val: '2026.11.19 — 2026.11.23' },
+            { key: 'MATERIAL', val: 'Wenge Wood, Mineral/Matt Plaster, Honed Stone' }
+          ]
+        },
+        {
+          id: 'aging-set',
+          title: 'P-Project furniture Aging in Place',
+          category: 'FURNITURE DESIGN — SET',
+          year: '2026',
+          images: [
+            {
+              src: './KakaoTalk_20261218_052241038_02.jpg',
+              label: 'SET VIEW',
+              slides: [
+                { src: './KakaoTalk_20261218_052241038_02.jpg', alt: 'P-Project furniture Aging in Place — SET VIEW 1' },
+                { src: './KakaoTalk_20261220_005828551_01.jpg', alt: 'P-Project furniture Aging in Place — SET VIEW 2 (도어 오픈)' }
+              ]
+            }
+          ],
+          leadLines: [
+            '혼자 사시는 어르신들이 보다 편안하게 사용하실 수 있도록 주거 개선 차원의 가구를 제작하는 P-Project입니다.',
+            '삶의 시간이 쌓여도 같은 공간 안에서 편안하게 머물 수 있도록 고안한 <Aging in Place> 가구로, 야외에 배치되는 텃밭 수납장과 신발장 세트입니다.'
+          ],
+          introBlock: {
+            label: '할머니의 소쿠리',
+            paragraphs: [
+              ['소쿠리는 무언가를 담아내는 그릇이자, 누군가의 정성과 손길이 더해져 완성됩니다. 이러한 의미를 신발장과 수납장에도 함께 담고자 했습니다.'],
+              ['할머니의 신발에는 매일 오가며 걸어온 길과 일상의 흔적이 고스란히 담겨 있습니다. 현관에 신발장이 없어 야외에 신발을 여럿 두고 생활하시는 할머니를 위해, 매일이 묻어 있는 신발을 깔끔하게 정리하고 담을 수 있는 신발장과 수납장을 만들고자 했습니다.']
+            ]
+          },
+          noteTitle: 'DESIGN NOTE',
+          points: [
+            '야외 환경에 노출되는 가구의 특성을 고려해 습기와 외부 환경에 강한 방부목을 마감재로 사용',
+            '여러 가닥을 엮어 완성하는 소쿠리의 형태에서 착안해 작은 규격의 방부목을 이어 붙여 하나의 가구로 구성'
+          ],
+          specs: [
+            { key: 'TYPE', val: 'FURNITURE DESIGN' },
+            { key: 'CONCEPT', val: '할머니의 소쿠리' },
+            { key: 'MATERIAL', val: 'Preservative-Treated Wood' },
+            { key: 'FINISH', val: 'Wood Oil Stain - 벚나무' }
+          ]
+        },
+        {
+          id: 'aging-a',
+          title: 'P-Project furniture A Aging in Place',
+          category: 'FURNITURE DESIGN — A',
+          year: '2026',
+          images: [
+            {
+              src: './KakaoTalk_20261218_052241038_01.jpg',
+              label: 'UNIT A'
+            }
+          ],
+          leadLines: [
+            '혼자 사시는 어르신들이 보다 편안하게 사용하실 수 있도록 주거 개선 차원의 가구를 제작하는 P-Project입니다.',
+            '삶의 시간이 쌓여도 같은 공간 안에서 편안하게 머물 수 있도록 고안한 <Aging in Place> 가구로, 야외에 배치되는 텃밭 수납장입니다.'
+          ],
+          introBlock: {
+            label: '할머니의 소쿠리',
+            paragraphs: [
+              ['소쿠리는 무언가를 담아내는 그릇이자, 누군가의 정성과 손길이 더해져 완성됩니다. 이러한 의미를 수납장에도 함께 담고자 했습니다.'],
+              ['할머니의 볕이 묻어 있는 텃밭 용품을 깔끔하게 정리하고 담을 수 있는 수납장을 만들고자 했습니다.']
+            ]
+          },
+          noteTitle: 'DESIGN NOTE',
+          points: [
+            '상판을 본체보다 넓게 확장하여 테이블로 활용할 수 있도록 디자인',
+            '상판 하부에 기둥과 보 형태의 지지체를 설치하여 구조적 안정성 보완',
+            '수납 기능에 테이블 기능을 더해 야외에서 물건을 보관하는 동시에 음식이나 생활용품을 올려놓고 다양한 활동을 할 수 있도록 디자인',
+            '상부에는 개방형 수납공간, 하부에는 도어가 있는 폐쇄형 수납공간을 구성'
+          ],
+          specs: [
+            { key: 'TYPE', val: 'FURNITURE DESIGN' },
+            { key: 'CONCEPT', val: '할머니의 소쿠리' },
+            { key: 'MATERIAL', val: 'Preservative-Treated Wood' },
+            { key: 'FINISH', val: 'Wood Oil Stain - 벚나무' }
+          ]
+        },
+        {
+          id: 'aging-b',
+          title: 'P-Project furniture B Aging in Place',
+          category: 'FURNITURE DESIGN — B',
+          year: '2026',
+          images: [
+            {
+              src: './KakaoTalk_20261218_052241038.jpg',
+              label: 'UNIT B',
+              slides: [
+                { src: './KakaoTalk_20261218_052241038.jpg', alt: 'P-Project furniture B Aging in Place — UNIT B 1' },
+                { src: './UNIT B.jpg', alt: 'P-Project furniture B Aging in Place — UNIT B 2 (핸들 디테일)' }
+              ]
+            }
+          ],
+          leadLines: [
+            '혼자 사시는 어르신들이 보다 편안하게 사용하실 수 있도록 주거 개선 차원의 가구를 제작하는 P-Project입니다.',
+            '삶의 시간이 쌓여도 같은 공간 안에서 편안하게 머물 수 있도록 고안한 <Aging in Place> 가구로, 야외에 배치되는 신발 수납장입니다.'
+          ],
+          introBlock: {
+            label: '할머니의 소쿠리',
+            paragraphs: [
+              ['소쿠리는 무언가를 담아내는 그릇이자, 누군가의 정성과 손길이 더해져 완성됩니다. 이러한 의미를 수납장에도 함께 담고자 했습니다.'],
+              ['할머니의 신발에는 매일 오가며 걸어온 길과 일상의 흔적이 고스란히 담겨 있습니다. 현관에 신발장이 없어 야외에 신발을 여럿 두고 생활하시는 할머니를 위해, 매일이 묻어 있는 신발을 깔끔하게 정리하고 담을 수 있는 신발장을 만들고자 했습니다.']
+            ]
+          },
+          noteTitle: 'DESIGN NOTE',
+          points: [
+            '소쿠리의 부드러운 곡선에서 착안해 상부 도어의 모서리를 라운드 처리하여 따뜻하고 부드러운 인상을 연출',
+            '상부의 닫힌 수납과 하부의 열린 수납을 구분해 자주 사용하는 신발과 생활용품을 편리하게 보관하도록 계획'
+          ],
+          specs: [
+            { key: 'TYPE', val: 'FURNITURE DESIGN' },
+            { key: 'CONCEPT', val: '할머니의 소쿠리' },
+            { key: 'MATERIAL', val: 'Preservative-Treated Wood' },
+            { key: 'FINISH', val: 'Wood Oil Stain - 벚나무' }
+          ]
+        },
+        {
+          id: 'myeongdong-renovation',
+          title: '3-1 MYEONGDONG RENOVATION PROJECT',
+          category: '', // 가구 프로젝트만 소제목 표시
+          year: '2026',
+          images: [
+            {
+              src: './1.jpg',
+              label: 'PROJECT PANEL'
+            }
+          ],
+          leadLines: [
+            '도심 속 기존 건축물의 구조적 맥락을 존중하면서 새로운 동선과 빛의 흐름을 재구성한 명동 리노베이션 설계 프로젝트입니다.'
+          ],
+          noteTitle: 'DESIGN NOTE',
+          points: [
+            '기존 건물의 수직·수평 구조 그리드를 정리해 밀도 있는 도심 안에서 열린 시선과 여백을 확보',
+            '내외부 경계면의 재료 대비와 간접광 계획을 통해 층별 프로그램이 자연스럽게 연결되도록 구성'
+          ],
+          specs: [
+            { key: 'TYPE', val: 'Architectural Renovation / Interior Design' },
+            { key: 'LOCATION', val: '서울특별시 중구 명동' },
+            { key: 'YEAR', val: '2026' }
+          ]
+        }
+      ];
+
+      // 메인 화면 ALL PROJECT 6개 카드 구성
+      const homeCards = [
+        {
+          projectId: 'brand-space',
+          imageIndex: 0,
+          thumb: './KakaoTalk_20261218_052241038_04.jpg',
+          contain: true,
+          lines: ['3-2 BRAND SPACE', 'MARKETING']
+        },
+        {
+          projectId: 'brand-space',
+          imageIndex: 1,
+          thumb: './KakaoTalk_20261218_052241038_03.jpg',
+          contain: false,
+          lines: ['3-2 BRAND SPACE', 'MARKETING']
+        },
+        {
+          projectId: 'aging-set',
+          imageIndex: 0,
+          thumb: './KakaoTalk_20261218_052241038_02.jpg',
+          contain: false,
+          lines: ['P-Project furniture', 'Aging in Place']
+        },
+        {
+          projectId: 'aging-a',
+          imageIndex: 0,
+          thumb: './KakaoTalk_20261218_052241038_01.jpg',
+          contain: false,
+          lines: ['P-Project furniture A', 'Aging in Place']
+        },
+        {
+          projectId: 'aging-b',
+          imageIndex: 0,
+          thumb: './KakaoTalk_20261218_052241038.jpg',
+          contain: false,
+          lines: ['P-Project furniture B', 'Aging in Place']
+        },
+        {
+          projectId: 'myeongdong-renovation',
+          imageIndex: 0,
+          thumb: './1.jpg',
+          contain: true,
+          lines: ['3-1 MYEONGDONG', 'RENOVATION PROJECT']
+        }
+      ];
+
+      // 미리보기용 로컬 이미지 슬롯 매핑 (macOS/Windows 한글 자소 정규화 지원)
+      const assetSlots = [
+        { key: 'hero-bg.png', label: '메인 배경 사진 (고화질 격자 창문)', hints: ['hero-bg', 'watermarked_img_7334', '052241038_06', '배경'] },
+        { key: '로고 검정.png', label: '중앙 / 인트로 SPACE X SeOm 로고', hints: ['로고 검정', 'space'] },
+        { key: '로고 seOm.png', label: '좌측 상단 / 인트로 SeOm 로고', hints: ['로고 seom', 'seom'] },
+        { key: '하얀 로고.png', label: 'ABOUT 우측 더블 SeOm 로고', hints: ['하얀 로고', 'watermarked_img_1217', '더블'] },
+        { key: 'KakaoTalk_20261218_052241038_05.jpg', label: 'ABOUT 인물 사진', hints: ['052241038_05'] },
+        { key: 'KakaoTalk_20261218_052241038_04.jpg', label: '3-2 BRAND SPACE (OFFPRINT 포스터)', hints: ['052241038_04', 'offprint'] },
+        { key: 'KakaoTalk_20261218_052241038_03.jpg', label: '3-2 BRAND SPACE (메인 썸네일)', hints: ['052241038_03'] },
+        { key: 'KakaoTalk_20261220_005331819_05.jpg', label: '3-2 SPACE VIEW (1/6 · 외관/라운지)', hints: ['005331819_05'] },
+        { key: 'KakaoTalk_20261220_005331819_04.jpg', label: '3-2 SPACE VIEW (2/6 · 복도/수공간)', hints: ['005331819_04'] },
+        { key: 'KakaoTalk_20261220_005331819_03.jpg', label: '3-2 SPACE VIEW (3/6 · 티룸/그림자 벤치)', hints: ['005331819_03'] },
+        { key: 'KakaoTalk_20261220_005331819_02.jpg', label: '3-2 SPACE VIEW (4/6 · 대나무 정원/테이블)', hints: ['005331819_02'] },
+        { key: 'KakaoTalk_20261220_005331819_01.jpg', label: '3-2 SPACE VIEW (5/6 · Site/B1 평면도)', hints: ['005331819_01'] },
+        { key: 'KakaoTalk_20261220_005331819.jpg', label: '3-2 SPACE VIEW (6/6 · B2 평면도/단면도)', hints: ['005331819.'] },
+        { key: 'KakaoTalk_20261218_052241038_02.jpg', label: 'P-Project furniture Aging in Place (세트 1/2)', hints: ['052241038_02'] },
+        { key: 'KakaoTalk_20261220_005828551_01.jpg', label: 'P-Project furniture Aging in Place (세트 2/2 · 도어 오픈)', hints: ['005828551_01'] },
+        { key: 'KakaoTalk_20261218_052241038_01.jpg', label: 'P-Project furniture A', hints: ['052241038_01'] },
+        { key: 'KakaoTalk_20261218_052241038.jpg', label: 'P-Project furniture B (1/2)', hints: ['052241038.'] },
+        { key: 'UNIT B.jpg', label: 'P-Project furniture B (2/2 · 핸들 디테일)', hints: ['unit b', 'unitb'] },
+        { key: '1.jpg', label: '3-1 MYEONGDONG RENOVATION PROJECT (seorim/1)', hints: ['myeongdong', '명동', '052241038_07'], exactNames: ['1.jpg', '1.png', '1.jpeg', '1.webp'] }
+      ];
+
+      /* ----------------------------------------------------------------------
+         2. 상태 변수 및 DOM 요소 참조
+         ---------------------------------------------------------------------- */
+      const customAssetMap = {};
+      let currentPage = 'home'; // 'home' | 'archive'
+      let activeProjectIndex = 0;
+      let activeImageIndex = 0;
+      let currentSlides = [];
+      let activeSlideIndex = 0;
+      let toastTimer = null;
+
+      // 캐러셀 포인터 드래그 상태
+      let carouselStartX = null;
+      let carouselStartY = null;
+      let carouselDeltaX = 0;
+      let carouselIsHorizontal = false;
+
+      const introSplash = document.getElementById('introSplash');
+      const introStep1 = document.getElementById('introStep1');
+      const introStep2 = document.getElementById('introStep2');
+      const introTimers = [];
+      let introStarted = false;
+      const siteHeader = document.getElementById('siteHeader');
+      const headerBrandBtn = document.getElementById('headerBrandBtn');
+      const menuToggleBtn = document.getElementById('menuToggleBtn');
+      const drawerBackdrop = document.getElementById('drawerBackdrop');
+      const navDrawer = document.getElementById('navDrawer');
+      const drawerCloseBtn = document.getElementById('drawerCloseBtn');
+      const drawerProjectList = document.getElementById('drawerProjectList');
+
+      const homePage = document.getElementById('homePage');
+      const archivePage = document.getElementById('archivePage');
+      const heroScrollBtn = document.getElementById('heroScrollBtn');
+      const homeProjectGrid = document.getElementById('homeProjectGrid');
+
+      const backToHomeBtn = document.getElementById('backToHomeBtn');
+      const archiveTabs = document.getElementById('archiveTabs');
+      const archiveSingleStage = document.getElementById('archiveSingleStage');
+      const archiveMainImg = document.getElementById('archiveMainImg');
+      const archiveFallbackTitle = document.getElementById('archiveFallbackTitle');
+      const spaceCarouselShell = document.getElementById('spaceCarouselShell');
+      const spaceCarouselViewport = document.getElementById('spaceCarouselViewport');
+      const spaceCarouselTrack = document.getElementById('spaceCarouselTrack');
+      const carouselPrevBtn = document.getElementById('carouselPrevBtn');
+      const carouselNextBtn = document.getElementById('carouselNextBtn');
+      const carouselDots = document.getElementById('carouselDots');
+      const carouselCounter = document.getElementById('carouselCounter');
+      const viewSwitchRow = document.getElementById('viewSwitchRow');
+
+      const archiveProjectTitle = document.getElementById('archiveProjectTitle');
+      const archiveProjectYear = document.getElementById('archiveProjectYear');
+      const archiveCategoryTag = document.getElementById('archiveCategoryTag');
+      const archiveLeadGroup = document.getElementById('archiveLeadGroup');
+      const archiveIntroBlock = document.getElementById('archiveIntroBlock');
+      const archiveNoteTitle = document.getElementById('archiveNoteTitle');
+      const archiveNoteList = document.getElementById('archiveNoteList');
+      const archiveOutroBlock = document.getElementById('archiveOutroBlock');
+      const archiveSpecList = document.getElementById('archiveSpecList');
+
+      const archivePrevProjectBtn = document.getElementById('archivePrevProjectBtn');
+      const archivePrevProjectName = document.getElementById('archivePrevProjectName');
+      const archiveNextProjectBtn = document.getElementById('archiveNextProjectBtn');
+      const archiveNextProjectName = document.getElementById('archiveNextProjectName');
+
+      const assetFabBtn = document.getElementById('assetFabBtn');
+      const assetModalBackdrop = document.getElementById('assetModalBackdrop');
+      const assetModalCloseBtn = document.getElementById('assetModalCloseBtn');
+      const bulkAssetBtn = document.getElementById('bulkAssetBtn');
+      const bulkAssetInput = document.getElementById('bulkAssetInput');
+      const assetSlotList = document.getElementById('assetSlotList');
+      const toastBox = document.getElementById('toastBox');
+
+      /* ----------------------------------------------------------------------
+         3. 유틸리티 함수 (토스트, 클립보드 복사, 자산 경로 해석)
+         ---------------------------------------------------------------------- */
+      function showToast(msg) {
+        toastBox.textContent = msg;
+        toastBox.classList.add('is-show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastBox.classList.remove('is-show');
+        }, 2200);
+      }
+
+      function copyToClipboard(text) {
+        try {
+          const textarea = document.createElement('textarea');
+          textarea.value = text;
+          textarea.setAttribute('readonly', '');
+          textarea.style.position = 'fixed';
+          textarea.style.opacity = '0';
+          document.body.appendChild(textarea);
+          textarea.select();
+          document.execCommand('copy');
+          document.body.removeChild(textarea);
+          showToast('클립보드에 복사되었습니다: ' + text);
+        } catch (err) {
+          showToast('복사에 실패했습니다.');
+        }
+      }
+
+      function getAssetKeyFromPath(path) {
+        if (!path) return '';
+        return path.replace(/^\.\//, '').replace(/^seorim\//, '');
+      }
+
+      function resolveAssetSrc(path) {
+        const key = getAssetKeyFromPath(path);
+        if (customAssetMap[key]) {
+          return customAssetMap[key];
+        }
+        return path;
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      /* ----------------------------------------------------------------------
+         4. 인트로 및 헤더 스크롤 상태 관리 (SeOm → SPACE X SeOm 순차 전환)
+         ---------------------------------------------------------------------- */
+      function clearIntroTimers() {
+        while (introTimers.length) {
+          clearTimeout(introTimers.pop());
+        }
+      }
+
+      function dismissIntro() {
+        clearIntroTimers();
+        if (!introSplash || introSplash.classList.contains('is-hidden')) return;
+        introSplash.classList.add('is-hidden');
+      }
+
+      function runIntroSequence() {
+        if (introStarted || !introSplash) return;
+        introStarted = true;
+
+        // 1단계: SeOm 등장
+        introTimers.push(setTimeout(function () {
+          if (introStep1) introStep1.classList.add('is-visible');
+        }, 120));
+
+        // 1단계: SeOm 퇴장
+        introTimers.push(setTimeout(function () {
+          if (introStep1) {
+            introStep1.classList.remove('is-visible');
+            introStep1.classList.add('is-exiting');
+          }
+        }, 1150));
+
+        // 2단계: SPACE X SeOm 등장
+        introTimers.push(setTimeout(function () {
+          if (introStep2) introStep2.classList.add('is-visible');
+        }, 1550));
+
+        // 2단계 종료 후 메인 화면으로 부드럽게 진입
+        introTimers.push(setTimeout(dismissIntro, 2750));
+      }
+
+      runIntroSequence();
+      // 안전장치: 예외 상황에서도 인트로에 머물지 않도록 보호
+      introTimers.push(setTimeout(dismissIntro, 4500));
+
+      introSplash.addEventListener('click', dismissIntro);
+
+      function updateHeaderAppearance() {
+        if (currentPage === 'archive') {
+          siteHeader.classList.remove('is-hero-overlay');
+          siteHeader.classList.add('is-solid');
+          return;
+        }
+        const heroEl = document.getElementById('hero');
+        const threshold = heroEl ? Math.max(80, heroEl.offsetHeight - 84) : 520;
+        if (window.scrollY >= threshold) {
+          siteHeader.classList.remove('is-hero-overlay');
+          siteHeader.classList.add('is-solid');
+        } else {
+          siteHeader.classList.add('is-hero-overlay');
+          siteHeader.classList.remove('is-solid');
+        }
+      }
+
+      window.addEventListener('scroll', updateHeaderAppearance, { passive: true });
+      window.addEventListener('resize', updateHeaderAppearance);
+
+      /* ----------------------------------------------------------------------
+         5. 드로어 & 페이지 전환
+         ---------------------------------------------------------------------- */
+      function openDrawer() {
+        drawerBackdrop.classList.add('is-open');
+        navDrawer.classList.add('is-open');
+        document.body.classList.add('no-scroll');
+      }
+
+      function closeDrawer() {
+        drawerBackdrop.classList.remove('is-open');
+        navDrawer.classList.remove('is-open');
+        document.body.classList.remove('no-scroll');
+      }
+
+      menuToggleBtn.addEventListener('click', openDrawer);
+      drawerCloseBtn.addEventListener('click', closeDrawer);
+      drawerBackdrop.addEventListener('click', closeDrawer);
+
+      function goToHome(sectionId) {
+        currentPage = 'home';
+        archivePage.classList.remove('is-active');
+        homePage.classList.add('is-active');
+        closeDrawer();
+        updateHeaderAppearance();
+
+        if (sectionId) {
+          requestAnimationFrame(function () {
+            const target = document.getElementById(sectionId);
+            if (target) {
+              const top = target.getBoundingClientRect().top + window.scrollY - 72;
+              window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+            }
+          });
+        } else {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      }
+
+      function openProjectArchive(projectId, imageIdx) {
+        const foundIdx = projectsData.findIndex(function (p) { return p.id === projectId; });
+        activeProjectIndex = foundIdx >= 0 ? foundIdx : 0;
+        const proj = projectsData[activeProjectIndex];
+        activeImageIndex = typeof imageIdx === 'number' && imageIdx < proj.images.length ? imageIdx : 0;
+        activeSlideIndex = 0;
+
+        currentPage = 'archive';
+        homePage.classList.remove('is-active');
+        archivePage.classList.add('is-active');
+        closeDrawer();
+        renderActiveProject();
+        updateHeaderAppearance();
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+
+      headerBrandBtn.addEventListener('click', function () {
+        goToHome();
+      });
+
+      backToHomeBtn.addEventListener('click', function () {
+        goToHome('projects');
+      });
+
+      heroScrollBtn.addEventListener('click', function () {
+        const aboutEl = document.getElementById('about');
+        if (aboutEl) {
+          const top = aboutEl.getBoundingClientRect().top + window.scrollY - 72;
+          window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+        }
+      });
+
+      document.querySelectorAll('[data-nav-target]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          goToHome(btn.getAttribute('data-nav-target'));
+        });
+      });
+
+      document.querySelectorAll('[data-copy]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          copyToClipboard(btn.getAttribute('data-copy'));
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         6. 메인 6개 카드 및 드로어 목록 렌더링
+         ---------------------------------------------------------------------- */
+      function renderHomeProjectCards() {
+        homeProjectGrid.innerHTML = '';
+        homeCards.forEach(function (card) {
+          const article = document.createElement('article');
+          article.className = 'project-card';
+          article.setAttribute('tabindex', '0');
+          article.setAttribute('role', 'button');
+          article.setAttribute('aria-label', card.lines.join(' ') + ' 상세 보기');
+
+          const assetKey = getAssetKeyFromPath(card.thumb);
+          const resolvedSrc = resolveAssetSrc(card.thumb);
+          const containClass = card.contain ? ' is-contain' : '';
+
+          article.innerHTML =
+            '<div class="project-thumb-wrap">' +
+              '<img class="project-thumb-img' + containClass + '" src="' + escapeHtml(resolvedSrc) + '"' +
+              ' data-orig-src="' + escapeHtml(card.thumb) + '"' +
+              ' data-asset-key="' + escapeHtml(assetKey) + '"' +
+              ' alt="' + escapeHtml(card.lines.join(' ')) + '"' +
+              ' onload="window.__handleImgLoad(this)"' +
+              ' onerror="window.__handleImgError(this)" />' +
+              '<div class="img-fallback project-thumb-fallback" data-display="flex">' +
+                '<span>' + escapeHtml(card.lines[0]) + '</span>' +
+              '</div>' +
+            '</div>' +
+            '<div class="project-card-caption">' +
+              card.lines.map(escapeHtml).join('<br />') +
+            '</div>';
+
+          article.addEventListener('click', function () {
+            openProjectArchive(card.projectId, card.imageIndex);
+          });
+          article.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              openProjectArchive(card.projectId, card.imageIndex);
+            }
+          });
+
+          homeProjectGrid.appendChild(article);
+        });
+      }
+
+      function renderDrawerProjects() {
+        drawerProjectList.innerHTML = '';
+        projectsData.forEach(function (proj, idx) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'drawer-project-btn' + (currentPage === 'archive' && idx === activeProjectIndex ? ' is-active' : '');
+          btn.textContent = proj.title;
+          btn.setAttribute('data-project-id', proj.id);
+          btn.addEventListener('click', function () {
+            openProjectArchive(proj.id, 0);
+          });
+          drawerProjectList.appendChild(btn);
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+         7. 가로 슬라이더 (다중 사진) 로직
+         ---------------------------------------------------------------------- */
+      function updateCarouselPosition(animate) {
+        if (!currentSlides.length) return;
+        if (animate) {
+          spaceCarouselTrack.classList.remove('is-dragging');
+        }
+        spaceCarouselTrack.style.transform = 'translateX(' + (-activeSlideIndex * 100) + '%)';
+
+        const dotEls = carouselDots.querySelectorAll('.carousel-dot');
+        dotEls.forEach(function (dot, i) {
+          dot.classList.toggle('is-active', i === activeSlideIndex);
+        });
+        carouselCounter.textContent = (activeSlideIndex + 1) + ' / ' + currentSlides.length;
+      }
+
+      function moveSlide(delta) {
+        if (currentSlides.length <= 1) return;
+        activeSlideIndex = (activeSlideIndex + delta + currentSlides.length) % currentSlides.length;
+        updateCarouselPosition(true);
+      }
+
+      carouselPrevBtn.addEventListener('click', function () { moveSlide(-1); });
+      carouselNextBtn.addEventListener('click', function () { moveSlide(1); });
+
+      function endCarouselDrag() {
+        if (carouselStartX === null) return;
+        const viewportW = spaceCarouselViewport.offsetWidth || 320;
+        const threshold = Math.min(60, viewportW * 0.16);
+        spaceCarouselTrack.classList.remove('is-dragging');
+
+        if (carouselIsHorizontal && Math.abs(carouselDeltaX) > threshold) {
+          if (carouselDeltaX < 0) {
+            moveSlide(1);
+          } else {
+            moveSlide(-1);
+          }
+        } else {
+          updateCarouselPosition(true);
+        }
+
+        carouselStartX = null;
+        carouselStartY = null;
+        carouselDeltaX = 0;
+        carouselIsHorizontal = false;
+      }
+
+      spaceCarouselViewport.addEventListener('pointerdown', function (e) {
+        if (e.target.closest('.carousel-arrow') || currentSlides.length <= 1) return;
+        carouselStartX = e.clientX;
+        carouselStartY = e.clientY;
+        carouselDeltaX = 0;
+        carouselIsHorizontal = false;
+      });
+
+      spaceCarouselViewport.addEventListener('pointermove', function (e) {
+        if (carouselStartX === null) return;
+        // 마우스 버튼이 풀린 채 영역에 다시 들어온 경우 드래그 상태 정리
+        if (e.pointerType === 'mouse' && e.buttons === 0) {
+          endCarouselDrag();
+          return;
+        }
+        const dx = e.clientX - carouselStartX;
+        const dy = e.clientY - carouselStartY;
+        if (!carouselIsHorizontal && Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy)) {
+          carouselIsHorizontal = true;
+        }
+        if (carouselIsHorizontal) {
+          carouselDeltaX = dx;
+          spaceCarouselTrack.classList.add('is-dragging');
+          const viewportW = spaceCarouselViewport.offsetWidth || 320;
+          const percentOffset = (dx / viewportW) * 100;
+          spaceCarouselTrack.style.transform = 'translateX(' + (-activeSlideIndex * 100 + percentOffset) + '%)';
+        }
+      });
+
+      spaceCarouselViewport.addEventListener('pointerup', endCarouselDrag);
+      spaceCarouselViewport.addEventListener('pointercancel', endCarouselDrag);
+      spaceCarouselViewport.addEventListener('pointerleave', function () {
+        if (carouselStartX !== null) endCarouselDrag();
+      });
+
+      /* ----------------------------------------------------------------------
+         8. 아카이브 상세 페이지 렌더링
+         ---------------------------------------------------------------------- */
+      function renderEditorialBlock(containerEl, blockData) {
+        if (!blockData) {
+          containerEl.style.display = 'none';
+          containerEl.innerHTML = '';
+          return;
+        }
+        containerEl.style.display = 'flex';
+        let html = '';
+        if (blockData.label) {
+          html += '<div class="editorial-block-label">' + escapeHtml(blockData.label) + '</div>';
+        }
+        (blockData.paragraphs || []).forEach(function (lines) {
+          html += '<p>' + lines.map(escapeHtml).join('<br />') + '</p>';
+        });
+        containerEl.innerHTML = html;
+      }
+
+      function renderArchiveImage(preserveSlideIndex) {
+        const proj = projectsData[activeProjectIndex];
+        const imgObj = proj.images[activeImageIndex] || proj.images[0];
+        const hasSlides = Array.isArray(imgObj.slides) && imgObj.slides.length > 1;
+
+        if (hasSlides) {
+          currentSlides = imgObj.slides;
+          if (!preserveSlideIndex || activeSlideIndex >= currentSlides.length) {
+            activeSlideIndex = 0;
+          }
+
+          archiveSingleStage.style.display = 'none';
+          spaceCarouselShell.classList.add('is-active');
+          spaceCarouselTrack.innerHTML = '';
+          carouselDots.innerHTML = '';
+
+          currentSlides.forEach(function (slide, sIdx) {
+            const slideDiv = document.createElement('div');
+            slideDiv.className = 'carousel-slide';
+
+            const assetKey = getAssetKeyFromPath(slide.src);
+            const resolved = resolveAssetSrc(slide.src);
+
+            slideDiv.innerHTML =
+              '<img src="' + escapeHtml(resolved) + '"' +
+              ' data-orig-src="' + escapeHtml(slide.src) + '"' +
+              ' data-asset-key="' + escapeHtml(assetKey) + '"' +
+              ' alt="' + escapeHtml(slide.alt || proj.title) + '"' +
+              ' onload="window.__handleImgLoad(this)"' +
+              ' onerror="window.__handleImgError(this)" />' +
+              '<div class="img-fallback archive-img-fallback" data-display="flex">' +
+                '<strong>' + escapeHtml(imgObj.label || proj.title) + ' (' + (sIdx + 1) + '/' + currentSlides.length + ')</strong>' +
+                '<span>' + escapeHtml(assetKey) + ' 파일을 같은 폴더에 넣거나 사진 연결 도구로 불러오세요.</span>' +
+              '</div>';
+
+            spaceCarouselTrack.appendChild(slideDiv);
+
+            const dotBtn = document.createElement('button');
+            dotBtn.type = 'button';
+            dotBtn.className = 'carousel-dot' + (sIdx === activeSlideIndex ? ' is-active' : '');
+            dotBtn.setAttribute('aria-label', (sIdx + 1) + '번 사진');
+            dotBtn.addEventListener('click', function () {
+              activeSlideIndex = sIdx;
+              updateCarouselPosition(true);
+            });
+            carouselDots.appendChild(dotBtn);
+          });
+
+          updateCarouselPosition(false);
+        } else {
+          currentSlides = [];
+          activeSlideIndex = 0;
+          spaceCarouselShell.classList.remove('is-active');
+          archiveSingleStage.style.display = 'flex';
+
+          const assetKey = getAssetKeyFromPath(imgObj.src);
+          const resolved = resolveAssetSrc(imgObj.src);
+          archiveMainImg.removeAttribute('data-ext-try');
+          archiveMainImg.removeAttribute('data-load-failed');
+          archiveMainImg.style.display = '';
+          archiveMainImg.setAttribute('data-orig-src', imgObj.src);
+          archiveMainImg.setAttribute('data-asset-key', assetKey);
+          archiveMainImg.alt = proj.title + ' — ' + (imgObj.label || '');
+          archiveFallbackTitle.textContent = imgObj.label || proj.title;
+
+          const fallback = archiveSingleStage.querySelector('.img-fallback');
+          if (fallback) fallback.style.display = 'none';
+          archiveMainImg.src = resolved;
+        }
+
+        // 다중 컷 전환 버튼 (예: 3-2 프로젝트의 OFFPRINT POSTER / SPACE VIEW)
+        viewSwitchRow.innerHTML = '';
+        if (proj.images.length > 1) {
+          viewSwitchRow.style.display = 'flex';
+          proj.images.forEach(function (item, idx) {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'view-switch-btn' + (idx === activeImageIndex ? ' is-active' : '');
+            btn.textContent = item.label;
+            btn.addEventListener('click', function () {
+              if (activeImageIndex === idx) return;
+              activeImageIndex = idx;
+              activeSlideIndex = 0;
+              renderArchiveImage(false);
+            });
+            viewSwitchRow.appendChild(btn);
+          });
+        } else {
+          viewSwitchRow.style.display = 'none';
+        }
+      }
+
+      function renderActiveProject() {
+        const proj = projectsData[activeProjectIndex];
+
+        // 상단 프로젝트 탭
+        archiveTabs.innerHTML = '';
+        projectsData.forEach(function (item, idx) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'archive-tab-btn' + (idx === activeProjectIndex ? ' is-active' : '');
+          btn.textContent = item.title;
+          btn.addEventListener('click', function () {
+            activeProjectIndex = idx;
+            activeImageIndex = 0;
+            activeSlideIndex = 0;
+            renderActiveProject();
+          });
+          archiveTabs.appendChild(btn);
+        });
+
+        // 우측 헤더: 제목 + 연도
+        archiveProjectTitle.textContent = proj.title;
+        archiveProjectYear.textContent = proj.year || '';
+
+        // 작은 소제목: 가구 프로젝트(category가 존재하는 항목)에만 표시
+        if (proj.category) {
+          archiveCategoryTag.style.display = 'block';
+          archiveCategoryTag.textContent = proj.category;
+        } else {
+          archiveCategoryTag.style.display = 'none';
+          archiveCategoryTag.textContent = '';
+        }
+
+        // 도입 문단
+        archiveLeadGroup.innerHTML = (proj.leadLines || [])
+          .map(function (line) { return '<p>' + escapeHtml(line) + '</p>'; })
+          .join('');
+
+        // 상단 스토리 블록
+        renderEditorialBlock(archiveIntroBlock, proj.introBlock);
+
+        // DESIGN NOTE
+        archiveNoteTitle.textContent = proj.noteTitle || 'DESIGN NOTE';
+        archiveNoteList.innerHTML = (proj.points || [])
+          .map(function (pt) { return '<li>' + escapeHtml(pt) + '</li>'; })
+          .join('');
+
+        // 하단 스토리 블록
+        renderEditorialBlock(archiveOutroBlock, proj.outroBlock);
+
+        // 스펙 테이블
+        archiveSpecList.innerHTML = (proj.specs || [])
+          .map(function (sp) {
+            return (
+              '<div class="spec-row">' +
+                '<div class="spec-key">' + escapeHtml(sp.key) + '</div>' +
+                '<div class="spec-val">' + escapeHtml(sp.val) + '</div>' +
+              '</div>'
+            );
+          })
+          .join('');
+
+        // 좌측 사진/슬라이더
+        renderArchiveImage(false);
+
+        // 하단 이전/다음 프로젝트 버튼 업데이트
+        const prevIdx = (activeProjectIndex - 1 + projectsData.length) % projectsData.length;
+        const nextIdx = (activeProjectIndex + 1) % projectsData.length;
+        archivePrevProjectName.textContent = projectsData[prevIdx].title;
+        archiveNextProjectName.textContent = projectsData[nextIdx].title;
+
+        // 드로어 활성 프로젝트 표시 동기화
+        drawerProjectList.querySelectorAll('.drawer-project-btn').forEach(function (btn, idx) {
+          btn.classList.toggle('is-active', idx === activeProjectIndex);
+        });
+      }
+
+      archivePrevProjectBtn.addEventListener('click', function () {
+        activeProjectIndex = (activeProjectIndex - 1 + projectsData.length) % projectsData.length;
+        activeImageIndex = 0;
+        activeSlideIndex = 0;
+        renderActiveProject();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      archiveNextProjectBtn.addEventListener('click', function () {
+        activeProjectIndex = (activeProjectIndex + 1) % projectsData.length;
+        activeImageIndex = 0;
+        activeSlideIndex = 0;
+        renderActiveProject();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      /* ----------------------------------------------------------------------
+         9. 키보드 단축키 (ESC 닫기, 슬라이더 ←/→)
+         ---------------------------------------------------------------------- */
+      window.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          if (assetModalBackdrop.classList.contains('is-open')) {
+            closeAssetModal();
+          } else if (navDrawer.classList.contains('is-open')) {
+            closeDrawer();
+          }
+          return;
+        }
+
+        // 세부 페이지에서 다중 슬라이더가 열려 있을 때 좌/우 화살표키로 이동
+        if (
+          !e.altKey &&
+          !e.metaKey &&
+          !e.ctrlKey &&
+          currentPage === 'archive' &&
+          currentSlides.length > 1 &&
+          !navDrawer.classList.contains('is-open') &&
+          !assetModalBackdrop.classList.contains('is-open')
+        ) {
+          if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            moveSlide(-1);
+          } else if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            moveSlide(1);
+          }
+        }
+      });
+
+      /* ----------------------------------------------------------------------
+         10. 미리보기용 로컬 사진·로고 연결 모달
+         ---------------------------------------------------------------------- */
+      function normalizeFileName(name) {
+        return (name || '').normalize('NFC').toLowerCase();
+      }
+
+      function applyCustomAssetToDom(slotKey, blobUrl) {
+        customAssetMap[slotKey] = blobUrl;
+
+        // 정적 이미지 갱신
+        document.querySelectorAll('img[data-asset-key]').forEach(function (img) {
+          if (img.getAttribute('data-asset-key') === slotKey) {
+            img.removeAttribute('data-ext-try');
+            img.removeAttribute('data-load-failed');
+            img.removeAttribute('data-trimmed');
+            img.classList.remove('is-trimmed');
+            img.style.display = '';
+            img.src = blobUrl;
+          }
+        });
+
+        // 아카이브가 열려 있다면 현재 이미지/슬라이드 재반영
+        if (currentPage === 'archive') {
+          renderArchiveImage(true);
+        }
+      }
+
+      function renderAssetSlots() {
+        assetSlotList.innerHTML = '';
+        assetSlots.forEach(function (slot) {
+          const isLinked = Boolean(customAssetMap[slot.key]);
+          const row = document.createElement('div');
+          row.className = 'asset-slot-item';
+
+          const info = document.createElement('div');
+          info.className = 'asset-slot-info';
+          info.innerHTML =
+            '<span class="asset-slot-label">' + escapeHtml(slot.label) + '</span>' +
+            '<span class="asset-slot-key">' + escapeHtml(slot.key) + '</span>';
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'asset-slot-btn' + (isLinked ? ' is-linked' : '');
+          btn.textContent = isLinked ? '연결됨 · 변경' : '파일 선택';
+
+          const input = document.createElement('input');
+          input.type = 'file';
+          input.accept = 'image/*';
+          input.style.display = 'none';
+
+          btn.addEventListener('click', function () { input.click(); });
+          input.addEventListener('change', function () {
+            if (!input.files || !input.files[0]) return;
+            const url = URL.createObjectURL(input.files[0]);
+            applyCustomAssetToDom(slot.key, url);
+            renderAssetSlots();
+            showToast(slot.label + ' 연결 완료');
+          });
+
+          row.appendChild(info);
+          row.appendChild(btn);
+          row.appendChild(input);
+          assetSlotList.appendChild(row);
+        });
+      }
+
+      function matchFileToSlot(fileName) {
+        const norm = normalizeFileName(fileName);
+        for (let i = 0; i < assetSlots.length; i++) {
+          const slot = assetSlots[i];
+          if (norm === normalizeFileName(slot.key)) return slot;
+          if (Array.isArray(slot.exactNames)) {
+            for (let j = 0; j < slot.exactNames.length; j++) {
+              if (norm === normalizeFileName(slot.exactNames[j])) return slot;
+            }
+          }
+        }
+        for (let i = 0; i < assetSlots.length; i++) {
+          const slot = assetSlots[i];
+          const hints = slot.hints || [];
+          for (let h = 0; h < hints.length; h++) {
+            if (norm.indexOf(normalizeFileName(hints[h])) !== -1) {
+              return slot;
+            }
+          }
+        }
+        return null;
+      }
+
+      function openAssetModal() {
+        renderAssetSlots();
+        assetModalBackdrop.classList.add('is-open');
+        document.body.classList.add('no-scroll');
+      }
+
+      function closeAssetModal() {
+        assetModalBackdrop.classList.remove('is-open');
+        document.body.classList.remove('no-scroll');
+      }
+
+      assetFabBtn.addEventListener('click', openAssetModal);
+      assetModalCloseBtn.addEventListener('click', closeAssetModal);
+      assetModalBackdrop.addEventListener('click', function (e) {
+        if (e.target === assetModalBackdrop) closeAssetModal();
+      });
+
+      bulkAssetBtn.addEventListener('click', function () {
+        bulkAssetInput.value = '';
+        bulkAssetInput.click();
+      });
+
+      bulkAssetInput.addEventListener('change', function () {
+        if (!bulkAssetInput.files || !bulkAssetInput.files.length) return;
+        let matchedCount = 0;
+        Array.from(bulkAssetInput.files).forEach(function (file) {
+          const slot = matchFileToSlot(file.name);
+          if (slot) {
+            const url = URL.createObjectURL(file);
+            applyCustomAssetToDom(slot.key, url);
+            matchedCount += 1;
+          }
+        });
+        renderAssetSlots();
+        if (matchedCount > 0) {
+          showToast(matchedCount + '개의 사진·로고가 자동 연결되었습니다.');
+        } else {
+          showToast('자동 매칭된 파일이 없습니다. 아래 목록에서 직접 선택해 주세요.');
+        }
+      });
+
+      /* ----------------------------------------------------------------------
+         11. 초기 렌더링 실행
+         ---------------------------------------------------------------------- */
+      renderHomeProjectCards();
+      renderDrawerProjects();
+      updateHeaderAppearance();
+    })();
+  </script>
+</body>
+</html>
