@@ -392,9 +392,9 @@
 
     .header-inner {
       width: 100%;
-      max-width: var(--container-max);
+      max-width: none;
       margin: 0 auto;
-      padding: 0 22px;
+      padding: 0 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -402,13 +402,13 @@
 
     @media (min-width: 768px) {
       .header-inner {
-        padding: 0 42px;
+        padding: 0 32px;
       }
     }
 
     @media (min-width: 1200px) {
       .header-inner {
-        padding: 0 56px;
+        padding: 0 40px;
       }
     }
 
@@ -2343,17 +2343,25 @@
             }
           ],
           leadLines: [
-            '도심 속 기존 건축물의 구조적 맥락을 존중하면서 새로운 동선과 빛의 흐름을 재구성한 명동 리노베이션 설계 프로젝트입니다.'
+            '명동 도심의 기존 건축물에 새로운 동선과 빛의 경계를 삽입한 <경계면이 스미다> 리노베이션 프로젝트입니다.'
           ],
+          introBlock: {
+            label: '경계면이 스미다',
+            paragraphs: [
+              ['명동에서 시작된 문화와 지역성은 주변 일대로 확장되었지만, 시간이 흐르며 각 지역의 정체성이 강해지고 서로 간의 경계 또한 뚜렷해졌습니다. 특히 남대문시장과 그 주변 골목 문화 역시 서로 교차하지 못한 채 단절된 관계를 형성하고 있습니다.'],
+              ['이러한 경계를 잇는 매개체로 갈치골목에 주목했습니다. 갈치골목은 남대문시장과 뒷골목의 서로 다른 문화가 맞닿는 공간이자 이를 연결하고 있는 공간입니다. 또한 갈치골목에는 1층과 2층 사이에 자리하며 창고, 오피스, 냉동고 등 개별적인 기능을 담당하는 중간층이 각 건물에 분절된 채 독립적으로 존재합니다.'],
+              ['남대문시장과 뒷골목을 연결하는 갈치골목 속 동떨어져 있던 중간층을 건물과 건물을 잇는 새로운 매개 공간으로 재해석해, 개별적으로 분리된 중간층을 하나의 연속적인 동선으로 확장했습니다. 이를 통해 건축물과 지역 사이의 경계가 자연스럽게 스며드는 공간을 제안합니다.']
+            ]
+          },
           noteTitle: 'DESIGN NOTE',
           points: [
-            '기존 건물의 수직·수평 구조 그리드를 정리해 밀도 있는 도심 안에서 열린 시선과 여백을 확보',
-            '내외부 경계면의 재료 대비와 간접광 계획을 통해 층별 프로그램이 자연스럽게 연결되도록 구성'
+            '수직 루버와 엇갈린 평면 보이드(Void), 중간층을 활용한 입체적인 동선을 통해 서로 다른 지역과 공간의 경계가 자연스럽게 이어지고 스며드는 공간을 구현'
           ],
           specs: [
-            { key: 'TYPE', val: 'Architectural Renovation / Interior Design' },
-            { key: 'LOCATION', val: '서울특별시 중구 명동' },
-            { key: 'YEAR', val: '2026' }
+            { key: 'TYPE', val: 'Urban Building Renovation' },
+            { key: 'THEME', val: '경계면이 스미다 — Permeability of Boundary' },
+            { key: 'SITE', val: '서울 중구 남대문시장길 갈치골목 일대' },
+            { key: 'KEY ELEMENT', val: 'Vertical Louver, Intersecting Void, Spatial Bridge' }
           ]
         }
       ];
